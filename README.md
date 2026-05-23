@@ -14,7 +14,7 @@ Inspired by [engram](https://github.com/Gentleman-Programming/engram) (MIT).
 ```bash
 # 1. Set your profile
 pitchd profile set \
-  --name "Pablo García" \
+  --name "Pablo Grillo" \
   --title "Senior Angular Developer" \
   --skills "Angular,TypeScript,Go,AWS,NgRx" \
   --bio "8+ years building high-performance Angular apps for aviation and fintech." \

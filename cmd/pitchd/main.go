@@ -10,6 +10,7 @@ import (
 
 	"github.com/pfgrillo/pitchd/internal/mcp"
 	"github.com/pfgrillo/pitchd/internal/store"
+	"github.com/pfgrillo/pitchd/internal/tui"
 )
 
 func main() {
@@ -20,6 +21,8 @@ func main() {
 	}
 
 	switch args[0] {
+	case "tui":
+		cmdTUI()
 	case "mcp":
 		cmdMCP()
 	case "serve":
@@ -49,6 +52,7 @@ func printUsage() {
 	fmt.Print(`pitchd — freelance pipeline assistant for AI coding agents
 
 Usage:
+  pitchd tui                    Launch terminal UI
   pitchd mcp                    Start MCP stdio server (for Claude Code, Cursor, etc.)
   pitchd serve [--port 7438]    Start HTTP API server
   pitchd search <query>         Search leads
@@ -339,4 +343,15 @@ func parseFlags(args []string) map[string]string {
 		}
 	}
 	return out
+}
+
+// ── tui ──────────────────────────────────────
+
+func cmdTUI() {
+	db := openDB()
+	defer db.Close()
+	if err := tui.Run(db); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
